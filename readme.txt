@@ -45,7 +45,7 @@ Tekra DashHub is an independent plugin and is not affiliated with, endorsed by, 
 * It only reads data that your form and booking plugins already store in your WordPress database. It does not change or delete that data.
 * Its own settings are stored in one option (`tekra_dashhub_settings`), which is removed when you delete the plugin.
 
-Developed by [Tekrawab](https://tekrawab.com), a studio that builds WordPress systems for service businesses.
+Developed by [Sumaiya Akter](https://profiles.wordpress.org/sumaiyaakteremu/) at [Tekrawab](https://tekrawab.com).
 
 == Installation ==
 
