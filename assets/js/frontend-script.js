@@ -228,11 +228,11 @@ jQuery(document).ready(function($) {
 	}
 
 	function fetchEntries() {
-		var ajaxHeaders = tdhFrontendData.nonce ? { 'X-WP-Nonce': tdhFrontendData.nonce } : {};
+		var ajaxHeaders = tekraDashhubFrontendData.nonce ? { 'X-WP-Nonce': tekraDashhubFrontendData.nonce } : {};
 
 		// Fetch Form Entries
 		$.ajax({
-			url: tdhFrontendData.restUrl + '/forms/entries',
+			url: tekraDashhubFrontendData.restUrl + '/forms/entries',
 			method: 'GET',
 			headers: ajaxHeaders,
 			success: function(res) {
@@ -248,7 +248,7 @@ jQuery(document).ready(function($) {
 
 		// Fetch Booking Entries
 		$.ajax({
-			url: tdhFrontendData.restUrl + '/bookings/schedules',
+			url: tekraDashhubFrontendData.restUrl + '/bookings/schedules',
 			method: 'GET',
 			headers: ajaxHeaders,
 			success: function(res) {
@@ -373,7 +373,7 @@ jQuery(document).ready(function($) {
 	fetchEntries();
 });
 
-window.tdhCopyEmail = function(btn) {
+window.tekraDashhubCopyEmail = function(btn) {
 	var emailText = btn.getAttribute('data-copy');
 	var tempInput = document.createElement('input');
 	tempInput.value = emailText;

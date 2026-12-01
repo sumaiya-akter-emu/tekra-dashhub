@@ -17,7 +17,7 @@ class GravityForms extends AbstractProvider {
 	/**
 	 * Transient Cache Key
 	 */
-	const TRANSIENT_KEY = 'tdh_gf_items';
+	const TRANSIENT_KEY = 'tekra_dashhub_gf_items';
 
 	public function __construct() {
 		$this->key   = 'gravity_forms';
@@ -104,12 +104,12 @@ class GravityForms extends AbstractProvider {
 						'action_url'    => admin_url( 'admin.php?page=gf_entries&id=' . $form_id ),
 					);
 				}
-
-				return $items;
 			}
+
+			return $items;
 		}
 
-		// Method 2: Direct Database Fallback (if GFAPI is somehow bypassed or dormant)
+		// Method 2: Direct Database Fallback (only when GFAPI class does not exist)
 		global $wpdb;
 		$forms_table   = $wpdb->prefix . 'gf_form';
 		$entries_table = $wpdb->prefix . 'gf_entry';
@@ -119,7 +119,7 @@ class GravityForms extends AbstractProvider {
 		if ( $has_forms ) {
 			$results = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT f.id, f.title, f.date_created, f.created_by,
+					"SELECT f.id, f.title, f.date_created,
 					        COALESCE((SELECT COUNT(e.id) FROM %i e WHERE e.form_id = f.id AND e.status = 'active'), 0) as entry_count
 					 FROM %i f
 					 WHERE f.is_trash = 0
@@ -140,7 +140,7 @@ class GravityForms extends AbstractProvider {
 						? date_i18n( 'M d, Y', strtotime( $row['date_created'] ) )
 						: date_i18n( 'M d, Y' );
 
-					$author_name = $this->resolveAuthorName( isset( $row['created_by'] ) ? $row['created_by'] : 0 );
+					$author_name = $this->resolveAuthorName( 0 );
 
 					$items[] = array(
 						'id'            => 'FORM-' . $form_id,

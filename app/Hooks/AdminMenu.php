@@ -53,7 +53,7 @@ class AdminMenu {
 
 		wp_localize_script(
 			'tekra-dashhub-admin-js',
-			'tdhAdminData',
+			'tekraDashhubAdminData',
 			array(
 				'restUrl'     => esc_url_raw( rest_url( 'tekra-dashhub/v1' ) ),
 				'nonce'       => wp_create_nonce( 'wp_rest' ),

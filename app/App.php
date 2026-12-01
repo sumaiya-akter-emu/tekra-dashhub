@@ -53,7 +53,7 @@ final class App {
 		global $wp_rewrite;
 		if ( is_object( $wp_rewrite ) && is_array( $wp_rewrite->extra_rules_top ) ) {
 			foreach ( $wp_rewrite->extra_rules_top as $rule => $rewrite ) {
-				if ( strpos( $rewrite, 'tdh_app_route=1' ) !== false ) {
+				if ( strpos( $rewrite, 'tekra_dashhub_app_route=1' ) !== false || strpos( $rewrite, 'tdh_app_route=1' ) !== false ) {
 					unset( $wp_rewrite->extra_rules_top[ $rule ] );
 				}
 			}

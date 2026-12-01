@@ -1,5 +1,6 @@
+(function () {
 // State management
-let tdhState = {
+let tekraDashhubState = {
     currentTab: 'all',
     forms: [],
     bookings: []
@@ -13,7 +14,7 @@ document.querySelectorAll('#nav-tabs .nav-tab').forEach(tab => {
         });
         this.classList.add('active-tab');
         
-        tdhState.currentTab = this.getAttribute('data-target') || 'all';
+        tekraDashhubState.currentTab = this.getAttribute('data-target') || 'all';
         renderState();
 
         // Close mobile dropdown if open
@@ -88,15 +89,15 @@ function renderState() {
     const secBookings = document.getElementById('section-bookings');
     const mainHeader = document.getElementById('tdh-main-header');
     
-    if (tdhState.currentTab === 'all') {
+    if (tekraDashhubState.currentTab === 'all') {
         if (secForms) secForms.style.display = 'flex';
         if (secBookings) secBookings.style.display = 'flex';
         if (mainHeader) mainHeader.style.display = 'block';
-    } else if (tdhState.currentTab === 'forms') {
+    } else if (tekraDashhubState.currentTab === 'forms') {
         if (secForms) secForms.style.display = 'flex';
         if (secBookings) secBookings.style.display = 'none';
         if (mainHeader) mainHeader.style.display = 'none';
-    } else if (tdhState.currentTab === 'bookings') {
+    } else if (tekraDashhubState.currentTab === 'bookings') {
         if (secForms) secForms.style.display = 'none';
         if (secBookings) secBookings.style.display = 'flex';
         if (mainHeader) mainHeader.style.display = 'none';
@@ -136,7 +137,7 @@ function copyEmail() {
 
 // Data Fetching Logic for DashHub
 document.addEventListener('DOMContentLoaded', () => {
-    if (window.tdhConfig && window.tdhConfig.apiUrl) {
+    if (window.tekraDashhubConfig && window.tekraDashhubConfig.apiUrl) {
         fetchFormData();
         fetchBookingData();
     }
@@ -144,24 +145,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function fetchFormData() {
     try {
-        const response = await fetch(window.tdhConfig.apiUrl + 'forms/entries', {
+        const response = await fetch(window.tekraDashhubConfig.apiUrl + 'forms/entries', {
             method: 'GET',
             headers: {
-                'X-WP-Nonce': window.tdhConfig.nonce,
+                'X-WP-Nonce': window.tekraDashhubConfig.nonce,
                 'Content-Type': 'application/json'
             }
         });
         const data = await response.json();
         
         if (data.success && data.items) {
-            tdhState.forms = data.items;
+            tekraDashhubState.forms = data.items;
         } else {
-            tdhState.forms = [];
+            tekraDashhubState.forms = [];
         }
         
         // Update header badges
         const badge = document.getElementById('badge-forms-count');
-        if (badge) badge.innerText = tdhState.forms.length;
+        if (badge) badge.innerText = tekraDashhubState.forms.length;
         
         renderFormTable();
     } catch (error) {
@@ -173,9 +174,9 @@ function renderFormTable() {
     const tableBody = document.getElementById('forms-table-body');
     if (!tableBody) return;
     
-    const totalCount = tdhState.forms.length;
-    const isTruncated = tdhState.currentTab === 'all' && totalCount > 3;
-    const itemsToShow = isTruncated ? tdhState.forms.slice(0, 3) : tdhState.forms;
+    const totalCount = tekraDashhubState.forms.length;
+    const isTruncated = tekraDashhubState.currentTab === 'all' && totalCount > 3;
+    const itemsToShow = isTruncated ? tekraDashhubState.forms.slice(0, 3) : tekraDashhubState.forms;
     
     const headerCount = document.getElementById('header-forms-count');
     if (headerCount) headerCount.innerText = itemsToShow.length + ' of ' + totalCount + ' forms';
@@ -289,23 +290,23 @@ function buildFormRow(item) {
 
 async function fetchBookingData() {
     try {
-        const response = await fetch(window.tdhConfig.apiUrl + 'bookings/schedules', {
+        const response = await fetch(window.tekraDashhubConfig.apiUrl + 'bookings/schedules', {
             method: 'GET',
             headers: {
-                'X-WP-Nonce': window.tdhConfig.nonce,
+                'X-WP-Nonce': window.tekraDashhubConfig.nonce,
                 'Content-Type': 'application/json'
             }
         });
         const data = await response.json();
         
         if (data.success && data.items) {
-            tdhState.bookings = data.items;
+            tekraDashhubState.bookings = data.items;
         } else {
-            tdhState.bookings = [];
+            tekraDashhubState.bookings = [];
         }
         
         const badge = document.getElementById('badge-bookings-count');
-        if (badge) badge.innerText = tdhState.bookings.length;
+        if (badge) badge.innerText = tekraDashhubState.bookings.length;
         
         renderBookingTable();
     } catch (error) {
@@ -317,9 +318,9 @@ function renderBookingTable() {
     const tableBody = document.getElementById('bookings-table-body');
     if (!tableBody) return;
     
-    const totalCount = tdhState.bookings.length;
-    const isTruncated = tdhState.currentTab === 'all' && totalCount > 3;
-    const itemsToShow = isTruncated ? tdhState.bookings.slice(0, 3) : tdhState.bookings;
+    const totalCount = tekraDashhubState.bookings.length;
+    const isTruncated = tekraDashhubState.currentTab === 'all' && totalCount > 3;
+    const itemsToShow = isTruncated ? tekraDashhubState.bookings.slice(0, 3) : tekraDashhubState.bookings;
     
     const headerCount = document.getElementById('header-bookings-count');
     if (headerCount) headerCount.innerText = itemsToShow.length + ' of ' + totalCount + ' schedules';
@@ -421,5 +422,6 @@ function bindTableSearch(inputId, getItems, tbodyId, buildRow, emptyText, render
     });
 }
 
-bindTableSearch('form-search', () => tdhState.forms, 'forms-table-body', buildFormRow, 'No forms found.', renderFormTable);
-bindTableSearch('booking-search', () => tdhState.bookings, 'bookings-table-body', buildBookingRow, 'No bookings found.', renderBookingTable);
+bindTableSearch('form-search', () => tekraDashhubState.forms, 'forms-table-body', buildFormRow, 'No forms found.', renderFormTable);
+bindTableSearch('booking-search', () => tekraDashhubState.bookings, 'bookings-table-body', buildBookingRow, 'No bookings found.', renderBookingTable);
+})();

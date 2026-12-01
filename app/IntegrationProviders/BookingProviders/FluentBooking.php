@@ -14,7 +14,7 @@ use TekraDashHub\App\IntegrationProviders\AbstractProvider;
  */
 class FluentBooking extends AbstractProvider {
 
-	const TRANSIENT_KEY = 'tdh_fluentbooking_items';
+	const TRANSIENT_KEY = 'tekra_dashhub_fluentbooking_items';
 
 	public function __construct() {
 		$this->key   = 'fluent_booking';

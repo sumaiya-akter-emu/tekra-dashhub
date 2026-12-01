@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<title><?php bloginfo( 'name' ); ?> - <?php esc_html_e( 'DashHub', 'tekra-dashhub' ); ?></title>
 	<?php 
 	// Provide a hook for enqueueing app-specific styles and scripts in the head
-	do_action( 'tdh_app_head' ); 
+	do_action( 'tekra_dashhub_app_head' ); 
 	?>
 </head>
 <body class="custom-scrollbar">
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<?php 
 	// Provide a hook for enqueueing app-specific scripts in the footer
-	do_action( 'tdh_app_footer' ); 
+	do_action( 'tekra_dashhub_app_footer' ); 
 	?>
 </body>
 </html>

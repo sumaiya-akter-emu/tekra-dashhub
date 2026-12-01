@@ -15,13 +15,13 @@ class AppController {
 	}
 
 	public static function loadAppTemplate( $template ) {
-		if ( get_query_var( 'tdh_app_route' ) ) {
+		if ( get_query_var( 'tekra_dashhub_app_route' ) ) {
 			
 			// 1. Strict Security Check: show branded Restricted Access screen instead of redirecting to wp-login.php
 			if ( ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
 				nocache_headers();
 				status_header( 403 );
-				add_action( 'tdh_app_head', array( __CLASS__, 'enqueueRestrictedStyles' ) );
+				add_action( 'tekra_dashhub_app_head', array( __CLASS__, 'enqueueRestrictedStyles' ) );
 
 				$restricted_template = plugin_dir_path( dirname( __DIR__ ) ) . 'templates/restricted-access.php';
 				if ( file_exists( $restricted_template ) ) {
@@ -36,8 +36,8 @@ class AppController {
 			}
 
 			// 2. Enqueue App Assets
-			add_action( 'tdh_app_head', array( __CLASS__, 'enqueueAppStyles' ) );
-			add_action( 'tdh_app_footer', array( __CLASS__, 'enqueueAppScripts' ) );
+			add_action( 'tekra_dashhub_app_head', array( __CLASS__, 'enqueueAppStyles' ) );
+			add_action( 'tekra_dashhub_app_footer', array( __CLASS__, 'enqueueAppScripts' ) );
 
 			// 3. Load the Blank Canvas Template
 			$app_template = plugin_dir_path( dirname( __DIR__ ) ) . 'templates/app-canvas.php';
@@ -93,7 +93,7 @@ class AppController {
 
 		wp_localize_script(
 			'tekra-dashhub-app-js',
-			'tdhConfig',
+			'tekraDashhubConfig',
 			array(
 				'apiUrl' => esc_url_raw( rest_url( 'tekra-dashhub/v1/' ) ),
 				'nonce'  => wp_create_nonce( 'wp_rest' ),

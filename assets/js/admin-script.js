@@ -14,10 +14,10 @@ jQuery(document).ready(function($) {
 
 	function loadProviderStats() {
 		$.ajax({
-			url: tdhAdminData.restUrl + '/forms/entries',
+			url: tekraDashhubAdminData.restUrl + '/forms/entries',
 			method: 'GET',
 			beforeSend: function(xhr) {
-				xhr.setRequestHeader('X-WP-Nonce', tdhAdminData.nonce);
+				xhr.setRequestHeader('X-WP-Nonce', tekraDashhubAdminData.nonce);
 			},
 			success: function(res) {
 				if (res.success) {
@@ -52,10 +52,10 @@ jQuery(document).ready(function($) {
 
 	function loadBookingStats() {
 		$.ajax({
-			url: tdhAdminData.restUrl + '/bookings/schedules',
+			url: tekraDashhubAdminData.restUrl + '/bookings/schedules',
 			method: 'GET',
 			beforeSend: function(xhr) {
-				xhr.setRequestHeader('X-WP-Nonce', tdhAdminData.nonce);
+				xhr.setRequestHeader('X-WP-Nonce', tekraDashhubAdminData.nonce);
 			},
 			success: function(res) {
 				if (res.success) {
@@ -85,10 +85,10 @@ jQuery(document).ready(function($) {
 
 	function saveSettings(data, onSuccess) {
 		$.ajax({
-			url: tdhAdminData.restUrl + '/settings',
+			url: tekraDashhubAdminData.restUrl + '/settings',
 			method: 'POST',
 			beforeSend: function(xhr) {
-				xhr.setRequestHeader('X-WP-Nonce', tdhAdminData.nonce);
+				xhr.setRequestHeader('X-WP-Nonce', tekraDashhubAdminData.nonce);
 			},
 			contentType: 'application/json',
 			data: JSON.stringify(data),
@@ -413,8 +413,8 @@ jQuery(document).ready(function($) {
 	});
 
 	// Portal Slug Helpers & Event Listeners
-	var homeUrl = (tdhAdminData && tdhAdminData.homeUrl) ? tdhAdminData.homeUrl : (window.location.origin + '/');
-	var defaultSlug = (tdhAdminData && tdhAdminData.defaultSlug) ? tdhAdminData.defaultSlug : 'tekra-dashhub';
+	var homeUrl = (tekraDashhubAdminData && tekraDashhubAdminData.homeUrl) ? tekraDashhubAdminData.homeUrl : (window.location.origin + '/');
+	var defaultSlug = (tekraDashhubAdminData && tekraDashhubAdminData.defaultSlug) ? tekraDashhubAdminData.defaultSlug : 'tekra-dashhub';
 
 	function formatSlug(raw) {
 		if (!raw) return '';

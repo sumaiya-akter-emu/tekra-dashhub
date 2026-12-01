@@ -45,7 +45,7 @@ Tekra DashHub is an independent plugin and is not affiliated with, endorsed by, 
 * It only reads data that your form and booking plugins already store in your WordPress database. It does not change or delete that data.
 * Its own settings are stored in one option (`tekra_dashhub_settings`), which is removed when you delete the plugin.
 
-Developed by [Sumaiya Akter](https://profiles.wordpress.org/sumaiyaakteremu/) at [Tekrawab](https://tekrawab.com).
+Developed by [Sumaiya Akter](https://profiles.wordpress.org/sumaiyaakteremu/) at [Tekrawab](https://tekrawab.com), a studio that builds WordPress systems for service businesses.
 
 == Installation ==
 
@@ -65,13 +65,9 @@ Only logged-in administrators. Visitors and other user roles see the Restricted 
 
 No. It shows a summary of each form or booking type (name, creator, date and total count) and a button that opens the entries inside the original plugin.
 
-= How many forms and booking types are listed? =
-
-The portal lists the 20 most recent forms and booking types.
-
 = Which form and booking plugins are supported? =
 
-Fluent Forms, Ninja Forms, Formidable Forms, Gravity Forms, FluentBooking and Bookly. You need to install them separately.
+Four form plugins: Fluent Forms, Ninja Forms, Formidable Forms and Gravity Forms. Two booking plugins: FluentBooking and Bookly. You need to install them separately. Only the plugins listed here are shown in the portal. For the plugin you select, the portal shows the 20 most recent forms (or booking types) on your site. Older ones can be opened in the original plugin.
 
 = How do I change the portal URL? =
 

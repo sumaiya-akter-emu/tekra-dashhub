@@ -26,19 +26,19 @@ class AppRouter {
 		$slug = self::getSlug();
 
 		// Rule for the base app route
-		add_rewrite_rule( '^' . $slug . '/?$', 'index.php?tdh_app_route=1', 'top' );
+		add_rewrite_rule( '^' . $slug . '/?$', 'index.php?tekra_dashhub_app_route=1', 'top' );
 		
 		// Rule for sub-routes
-		add_rewrite_rule( '^' . $slug . '/(.*)?$', 'index.php?tdh_app_route=1', 'top' );
+		add_rewrite_rule( '^' . $slug . '/(.*)?$', 'index.php?tekra_dashhub_app_route=1', 'top' );
 	}
 
 	public static function filterRewriteRules( $rules ) {
 		$slug = self::getSlug();
 
-		// Purge any stale tdh_app_route rules from previous/hardcoded slugs
+		// Purge any stale tekra_dashhub_app_route or legacy tdh_app_route rules from previous/hardcoded slugs
 		if ( is_array( $rules ) ) {
 			foreach ( $rules as $regex => $query ) {
-				if ( strpos( $query, 'tdh_app_route=1' ) !== false ) {
+				if ( strpos( $query, 'tekra_dashhub_app_route=1' ) !== false || strpos( $query, 'tdh_app_route=1' ) !== false ) {
 					unset( $rules[ $regex ] );
 				}
 			}
@@ -47,15 +47,15 @@ class AppRouter {
 		}
 
 		$portal_rules = array(
-			'^' . $slug . '/?$'     => 'index.php?tdh_app_route=1',
-			'^' . $slug . '/(.*)?$' => 'index.php?tdh_app_route=1',
+			'^' . $slug . '/?$'     => 'index.php?tekra_dashhub_app_route=1',
+			'^' . $slug . '/(.*)?$' => 'index.php?tekra_dashhub_app_route=1',
 		);
 
 		return $portal_rules + $rules;
 	}
 
 	public static function addQueryVars( $vars ) {
-		$vars[] = 'tdh_app_route';
+		$vars[] = 'tekra_dashhub_app_route';
 		return $vars;
 	}
 	
@@ -63,7 +63,7 @@ class AppRouter {
 		global $wp_rewrite;
 		if ( is_object( $wp_rewrite ) && is_array( $wp_rewrite->extra_rules_top ) ) {
 			foreach ( $wp_rewrite->extra_rules_top as $rule => $rewrite ) {
-				if ( strpos( $rewrite, 'tdh_app_route=1' ) !== false ) {
+				if ( strpos( $rewrite, 'tekra_dashhub_app_route=1' ) !== false || strpos( $rewrite, 'tdh_app_route=1' ) !== false ) {
 					unset( $wp_rewrite->extra_rules_top[ $rule ] );
 				}
 			}

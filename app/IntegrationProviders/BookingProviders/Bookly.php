@@ -17,7 +17,7 @@ class Bookly extends AbstractProvider {
 	/**
 	 * Transient Cache Key
 	 */
-	const TRANSIENT_KEY = 'tdh_bookly_items';
+	const TRANSIENT_KEY = 'tekra_dashhub_bookly_items';
 
 	public function __construct() {
 		$this->key   = 'bookly';

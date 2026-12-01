@@ -66,7 +66,7 @@ class Shortcodes {
 
 		wp_localize_script(
 			'tekra-dashhub-frontend-js',
-			'tdhFrontendData',
+			'tekraDashhubFrontendData',
 			array(
 				'restUrl'  => esc_url_raw( rest_url( 'tekra-dashhub/v1' ) ),
 				'nonce'    => wp_create_nonce( 'wp_rest' ),

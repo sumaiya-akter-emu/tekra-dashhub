@@ -17,7 +17,7 @@ class NinjaForms extends AbstractProvider {
 	/**
 	 * Transient Cache Key
 	 */
-	const TRANSIENT_KEY = 'tdh_ninjaforms_items';
+	const TRANSIENT_KEY = 'tekra_dashhub_ninjaforms_items';
 
 	public function __construct() {
 		$this->key   = 'ninja_forms';
